@@ -199,7 +199,8 @@ export async function blackUsd() {
 // ---------- 3. Vàng SJC (bảng SJC đăng lại trên tygiausd.org, đơn vị 1.000đ/lượng) ----------
 // sjc.com.vn chặn máy chủ Cloudflare nên lấy bảng giá SJC từ tygiausd.org
 export async function sjc() {
-  const html = await get('https://tygiausd.org/giavang/gia-vang-hom-nay');
+  // bỏ phần mức tăng/giảm (<span>-400</span>) dính liền sau giá, nếu không "130,400-400" sẽ không đọc được
+  const html = (await get('https://tygiausd.org/giavang/gia-vang-hom-nay')).replace(/<span[^>]*>[^<]*<\/span>/g, '');
   const rs = rows(html);
   const pick = (re) => {
     const r = findRow(rs, re);
